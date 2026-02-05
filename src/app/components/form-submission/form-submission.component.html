@@ -1,0 +1,104 @@
+<form class="w-100"  [formGroup]="reservationForm" (ngSubmit)="onSubmit()" name="Reservation Form">
+    <div class="d-flex justify-content-center align-items-center min-vh-70">
+        <div class="container my-4">
+            <fieldset class="reservation-fieldset" *ngIf="isDirect">
+                <legend class="reservation-legend mt-2">
+                    <span>Reserve or Schedule Virtual Tour</span>
+                </legend>
+                <!-- Form Content -->
+                <div class="form-container">
+                    <!-- First Row - Name -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <label for="form-field-name" class="elementor-field-label two_elementor_element form-label text-start d-block mb-2">
+                                First & Last Name<span class="danger">*</span> :
+                            </label>
+                            <input 
+                                type="text" 
+                                id="form-field-name" 
+                                class="form-control"
+                                formControlName="name" 
+                                placeholder="Enter your full name"
+                            />
+                            <div 
+                                class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['name'].touched && reservationForm.controls['name'].invalid">
+                                Please enter Firstname and Lastname.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Second Row - Email and Phone -->
+                    <div class="row">
+                        <!-- Email Field -->
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="form-field-email" class="elementor-field-label two_elementor_element form-label d-block mb-2">
+                                Email<span class="danger">*</span> :
+                            </label>
+                            <input 
+                                type="email" 
+                                id="form-field-email" 
+                                class="form-control"
+                                formControlName="email" 
+                                placeholder="Enter your email"
+                            />
+                            <div 
+                                class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['email'].touched && reservationForm.controls['email'].invalid">
+                                Please enter valid email.
+                            </div>
+                        </div>
+
+                        <!-- Phone Field -->
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="form-field-mobilePhone" class="elementor-field-label two_elementor_element form-label d-block mb-2">
+                                Cell Phone<span class="danger">*</span> :
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="form-field-mobilePhone" 
+                                class="form-control"
+                                formControlName="mobilePhone"
+                                (input)="formatPhone($event)" 
+                                placeholder="Enter your cell phone"
+                            />
+                            <div 
+                                class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['mobilePhone'].touched && reservationForm.controls['mobilePhone'].invalid">
+                                Please enter valid number.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Buttons Container -->
+            <div *ngIf="isDirect" class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
+                <button 
+                    type="submit"
+                    (click)="buttonClicked('reservation')"
+                    class="btn custom-button reservation-button">
+                    <span class="elementor-button-text two_elementor_element">Make a Reservation</span>
+                </button>
+                <button 
+                    type="submit"
+                    (click)="buttonClicked('tour')"
+                    class="btn custom-button tour-button">
+                    Schedule Virtual Tour
+                </button>
+            </div>
+            <div *ngIf="!isDirect" class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
+                <button 
+                    (click)="makeReservation()" 
+                    class="btn custom-button reservation-button">
+                    Make a Reservation
+                </button>
+                <button 
+                    (click)="scheduleTour()" 
+                    class="btn custom-button tour-button">
+                    Schedule Virtual Tour
+                </button>
+            </div>
+        </div>
+    </div>
+</form>

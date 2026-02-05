@@ -1,0 +1,47 @@
+.video-container iframe {
+    width: 100%;
+    height: 400px;
+}
+
+.form-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-control {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.red-button {
+    width: 100%;
+    padding: 10px;
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    /* Makes letters capital */
+}
+
+.red-button:hover {
+    background-color: darkred;
+}
+
+#popup {
+    padding: 10px !important;
+}
+
+.enable-audio{
+    margin-bottom: 0px !important;
+}

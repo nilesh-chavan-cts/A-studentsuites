@@ -1,0 +1,22 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) { /* Adjust for smaller screens */
+  .app-container {
+    min-height: 100vh;
+  }
+}
+
+.content-wrapper {
+  flex-grow: 1;  /* Allows it to expand when needed but prevents unnecessary growth */
+  overflow: auto; /* Prevent content from forcing extra height */
+  min-height: 0; 
+}
+
+
+.main-content {
+  padding-bottom: 60px;
+}

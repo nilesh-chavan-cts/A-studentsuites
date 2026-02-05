@@ -1,0 +1,230 @@
+<form
+  class="w-100"
+  [formGroup]="ticketForm"
+  id="ticketForm"
+  (ngSubmit)="onSubmit()"
+  name="Reservation Form"
+>
+  <div class="custom-row">
+    <img src="../../../assets/images/2024/11/LVKC02_V2.jpg" />
+  </div>
+  <div class="d-flex justify-content-center align-items-center min-vh-70">
+    <div class="container">
+      <div class="text-container">
+        <h2
+          class="elementor-heading-title elementor-size-default two_elementor_element m-0"
+        >
+          Ticket
+        </h2>
+        <p class="two_elementor_element ticket-text">
+          Complete the below form to submit a work order
+        </p>
+      </div>
+      <fieldset class="reservation-fieldset">
+        <legend class="reservation-legend mt-2">
+          <span>Ticket Information</span>
+        </legend>
+        <!-- Form Content -->
+        <div class="form-container">
+          <!-- First Row - Name -->
+          <div class="row mb-4">
+            <div class="col-12 col-md-6 mb-3">
+              <label
+                for="form-field-fullName"
+                class="elementor-field-label two_elementor_element form-label text-start d-block mb-2"
+              >
+                First & Last Name<span class="danger">*</span> :
+              </label>
+              <input
+                type="text"
+                id="form-field-fullName"
+                class="form-control"
+                formControlName="fullName"
+                placeholder="Enter first and last name"
+              />
+              <div
+                class="text-danger mt-1 small"
+                *ngIf="
+                  ticketForm.controls['fullName'].touched &&
+                  ticketForm.controls['fullName'].invalid
+                "
+              >
+                Please enter Firstname and Lastname.
+              </div>
+            </div>
+
+            <!-- Phone Field -->
+            <div class="col-12 col-md-6 mb-3">
+              <label
+                for="form-field-contactNumber"
+                class="elementor-field-label two_elementor_element form-label d-block mb-2"
+              >
+                Cell Phone<span class="danger">*</span> :
+              </label>
+              <input
+                type="tel"
+                id="form-field-contactNumber"
+                class="form-control"
+                formControlName="contactNumber"
+                (input)="formatPhone($event)"
+                placeholder="Enter your cell phone number"
+              />
+              <div
+                class="text-danger mt-1 small"
+                *ngIf="
+                  ticketForm.controls['contactNumber'].touched &&
+                  ticketForm.controls['contactNumber'].invalid
+                "
+              >
+                Please enter your cell phone number.
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-12 col-md-6 mb-3">
+              <label
+                for="form-field-property"
+                class="elementor-field-label two_elementor_element form-label text-start d-block mb-2"
+              >
+                Property<span class="danger">*</span> :
+              </label>
+              <select
+                id="form-field-property"
+                class="form-control"
+                formControlName="property"
+                (change)="onPropertyChange($event)"
+              >
+                <option value="" disabled selected>Select Your Property</option>
+                <option
+                  *ngFor="let option of propertyOptions"
+                  [value]="option.value"
+                >
+                  {{ option.label }}
+                </option>
+              </select>
+
+              <div
+                class="text-danger mt-1 small"
+                *ngIf="
+                  ticketForm.controls['property'].touched &&
+                  ticketForm.controls['property'].invalid
+                "
+              >
+                Please select your property.
+              </div>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+              <label
+                for="form-field-urgency"
+                class="elementor-field-label two_elementor_element form-label d-block mb-2"
+              >
+                Unit<span class="danger">*</span> :
+              </label>
+              <select
+                id="form-field-unit"
+                class="form-control"
+                formControlName="unit"
+              >
+                <option value="" disabled selected>Select Your Unit</option>
+                <option
+                  *ngFor="let option of unitOptions"
+                  [value]="option.value"
+                >
+                  {{ option.label }}
+                </option>
+              </select>
+              <div
+                class="text-danger mt-1 small"
+                *ngIf="
+                  ticketForm.controls['unit'].touched &&
+                  ticketForm.controls['unit'].invalid &&
+                  ticketForm.controls['property'].pristine
+                "
+              >
+                Please select Your Property first.
+              </div>
+              <div
+                class="text-danger mt-1 small"
+                *ngIf="
+                  ticketForm.controls['unit'].touched &&
+                  ticketForm.controls['unit'].invalid &&
+                  ticketForm.controls['property'].dirty
+                "
+              >
+                Please select Your unit.
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 col-md-6 mb-3">
+              <label
+                for="form-field-urgency"
+                class="elementor-field-label two_elementor_element form-label d-block mb-2"
+              >
+                Urgency<span class="danger">*</span> :
+              </label>
+              <select
+                id="form-field-urgency"
+                class="form-control"
+                formControlName="urgency"
+              >
+                <option value="" disabled selected>Select Your Concern</option>
+                <option
+                  *ngFor="let option of urgencyOptions"
+                  [value]="option.value"
+                >
+                  {{ option.label }}
+                </option>
+              </select>
+              <div
+                class="text-danger mt-1 small"
+                *ngIf="
+                  ticketForm.controls['urgency'].touched &&
+                  ticketForm.controls['urgency'].invalid
+                "
+              >
+                Please select Your concern.
+              </div>
+            </div>
+          </div>
+          <div class="row mb-4">
+            <div class="col-12">
+              <label
+                for="form-field-descriptionOfProblem"
+                class="elementor-field-label two_elementor_element form-label text-start d-block mb-2"
+              >
+                Description of Problem<span class="danger">*</span> :
+              </label>
+              <textarea
+                id="form-field-descriptionOfProblem"
+                class="form-control"
+                formControlName="descriptionOfProblem"
+                placeholder="Describe the problem you are having"
+                rows="4"
+              ></textarea>
+              <div
+                class="text-danger mt-1 small"
+                *ngIf="
+                  ticketForm.controls['descriptionOfProblem'].touched &&
+                  ticketForm.controls['descriptionOfProblem'].invalid
+                "
+              >
+                Description of Problem
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <!-- Buttons Container -->
+      <div
+        class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-4"
+      >
+        <button type="submit" class="btn custom-button reservation-button">
+          Submit Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

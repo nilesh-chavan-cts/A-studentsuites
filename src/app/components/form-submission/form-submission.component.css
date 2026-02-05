@@ -1,0 +1,123 @@
+.container {
+    padding: 20px !important;
+    max-width:1200px !important;
+}
+
+.reservation-fieldset {
+    border: none;
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    position: relative;
+    margin-top: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .reservation-legend {
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0;
+    width: auto;
+  }
+
+  .reservation-legend span {
+    background: black;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .form-content {
+    margin-top: 1rem;
+  }
+
+  .custom-input {
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .custom-input-group {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-right: none;
+    padding: 12px 15px;
+    border-radius: 8px 0 0 8px;
+  }
+
+  .custom-button {
+    width: 100%;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: transform 0.2s;
+  }
+
+  .custom-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .reservation-button, .tour-button {
+    background-color: #ff0000;
+    color: white;
+  }
+
+  .button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .button-container {
+      flex-direction: row;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .custom-button {
+      width: auto;
+      min-width: 100px;
+      margin-bottom: 0;
+    }
+  }
+
+  :host {
+    display: block;
+    background-color: #f8f9fa;
+  }
+
+.form-control {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+@media (max-width: 767px) {
+
+    .reservation-fieldset {
+        padding: 15px;
+    }
+    
+    .form-control {
+        margin-bottom: 5px;
+    }
+}
+
+.form-container{
+  padding: 40px;
+}

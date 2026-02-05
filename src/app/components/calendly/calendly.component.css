@@ -1,0 +1,31 @@
+.button-container{
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    padding: 10px !important;
+    max-width: 800px !important;
+  }
+
+.consent-text {
+    font-size:0.8rem !important;
+  }
+
+  .checkbox-container {
+    display: flex;
+    align-items: flex-start;
+  }
+  
+  .custom-checkbox {
+    margin-right: 10px;
+    cursor: pointer;
+  }
+  
+  .checkbox-text {
+    line-height: 1.5;
+  }
+  
+  .consent-text {
+    font-size:0.8rem !important;
+  }

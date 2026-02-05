@@ -1,0 +1,572 @@
+<form class="w-100" [formGroup]="reservationForm" id="reservationForm" (ngSubmit)="onSubmit()" name="Reservation Form">
+    <div class="d-flex justify-content-center align-items-center min-vh-70">
+        <div class="container">
+            <div class="text-container">
+                <h2 class="elementor-heading-title elementor-size-default two_elementor_element m-0">Reservation</h2>
+                <p class="two_elementor_element reservation-text">Complete the form below to reserve your private room.
+                </p>
+            </div>
+            <!-- Student Information Section -->
+            <fieldset class="reservation-fieldset mb-4 mt-4">
+                <legend class="reservation-legend mt-2">
+                    <span>Student Information</span>
+                </legend>
+                <div class="form-container p-4">
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="student-name"
+                                class="elementor-field-label two_elementor_element form-label">First & Last Name<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="student-name" class="form-control" formControlName="studentName"
+                                placeholder="First & Last Name" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentName'].touched && reservationForm.controls['studentName'].invalid">
+                                Please enter your first and last name.
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="student-dob" class="elementor-field-label two_elementor_element form-label">Date
+                                of Birth<span class="danger">*</span> :</label>
+                            <div class="date-input-container">
+                                <input type="date" id="student-dob" class="flex-grow-1"
+                                    (click)="openDatePicker('student-dob')" (keydown)="preventManualInput($event)"
+                                    (paste)="preventManualInput($event)" (beforeinput)="preventManualInput($event)"
+                                    formControlName="studentDob" #dateInput min="1920-01-01" max="2015-12-31">
+                                <img width="48" height="48" src="https://img.icons8.com/color/48/calendar--v1.png"
+                                    (click)="openDatePicker('student-dob')" alt="calendar--v1" />
+                            </div>
+
+                            <!-- <app-datepicker formControlName="studentDob" placeholder="DD/MM/YYYY" [minYear]="1950"
+                                [maxYear]="2025"></app-datepicker> -->
+
+                            <!-- <div class="d-flex align-items-center mt-2 date-input-container">
+                                <input class="form-control flex-grow-1" placeholder="DD/MM/YYYY"
+                                    formControlName="studentDob" ngbDatepicker #dp="ngbDatepicker" [autoClose]="'outside'" [displayMonths]="1"
+                                    [outsideDays]="'hidden'" 
+                                    (input)="onDateInput($event,dp)" 
+                                    (keydown.slash)="$event.preventDefault()"
+                                    (dateSelect)="onDateSelect($event)"
+                                    (click)="onInputClick($event)"
+                                    (focus)="onInputFocus($event)"
+                                    (blur)="onInputBlur($event)"/>
+                                <img class="calendar-icon ms-2" width="48" height="48"
+                                    src="https://img.icons8.com/color/48/calendar--v1.png" (click)="dp.toggle()" alt="calendar-icon" />
+                            </div> -->
+
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentDob'].touched && reservationForm.controls['studentDob'].invalid">
+                                Please enter a valid date of birth.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="student-address"
+                                class="elementor-field-label two_elementor_element form-label">Address<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="student-address" class="form-control" placeholder="Address"
+                                formControlName="studentAddress" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentAddress'].touched && reservationForm.controls['studentAddress'].invalid">
+                                Please enter your address.
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="student-phone"
+                                class="elementor-field-label two_elementor_element form-label">Cell Phone<span
+                                    class="danger">*</span> :</label>
+                            <input type="tel" id="student-phone" class="form-control" formControlName="studentPhone"
+                                placeholder="Cell Phone Number" (input)="formatPhone($event,'studentPhone')" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentPhone'].touched && reservationForm.controls['studentPhone'].invalid">
+                                Please enter a valid phone number.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-2 col-12 mb-3">
+                            <label for="student-city"
+                                class="elementor-field-label two_elementor_element form-label">City<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="student-city" class="form-control" formControlName="studentCity"
+                                placeholder="City" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentCity'].touched && reservationForm.controls['studentCity'].invalid">
+                                Please enter your city.
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-12 mb-3">
+                            <label for="student-state"
+                                class="elementor-field-label two_elementor_element form-label">State<span
+                                    class="danger">*</span> :</label>
+                            <select id="state" class="form-control" formControlName="studentState" placeholder="State">
+                                <option value="" disabled selected>Select State</option>
+                                <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+                            </select>
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentState'].touched && reservationForm.controls['studentState'].invalid">
+                                Please enter your state.
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-12 mb-3">
+                            <label for="student-zipcode"
+                                class="elementor-field-label two_elementor_element form-label">Zipcode<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="student-zipcode" class="form-control"
+                                formControlName="studentZipcode" (input)="formatZipcode($event,'studentZipcode')"
+                                placeholder="Zipcode" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentZipcode'].touched && reservationForm.controls['studentZipcode'].invalid">
+                                Please enter a valid zipcode.
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="student-ssn"
+                                class="elementor-field-label two_elementor_element form-label">Social Security<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="student-ssn" class="form-control" formControlName="studentSsn"
+                                placeholder="Social Security Number" (input)="formatSsn($event,'studentSsn')" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['studentSsn'].touched && reservationForm.controls['studentSsn'].invalid">
+                                Please enter a valid social security number.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 col-12 mb-3">
+
+                            <div class="custom-radio-group">
+                                <label class="radio-label elementor-field-label two_elementor_element">Gender<span
+                                        class="danger">*</span> :</label>
+                                <div class="radio-container">
+                                    <div class="custom-radio">
+                                        <input type="radio" id="male" formControlName="gender" value="Male"
+                                            class="radio-input" />
+                                        <label for="male"
+                                            class="radio-text elementor-field-label two_elementor_element">Male</label>
+                                    </div>
+                                    <div class="custom-radio">
+                                        <input type="radio" id="female" formControlName="gender" value="Female"
+                                            class="radio-input" />
+                                        <label for="female"
+                                            class="radio-text elementor-field-label two_elementor_element">Female</label>
+                                    </div>
+                                </div>
+                                <div class="error-message"
+                                    *ngIf="reservationForm.get('gender')?.touched && reservationForm.get('gender')?.invalid">
+                                    Please select your gender.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="semester"
+                                class="form-label elementor-field-label two_elementor_element">Semester Leasing<span
+                                    class="danger">*</span> :</label>
+                            <select id="semester" class="form-control" formControlName="semester">
+                                <option value="" disabled selected>Select Semester</option>
+                                <option *ngFor="let semester of semesterLeasing" [value]="semester">{{ semester }}
+                                </option>
+                                <!-- Add semester options -->
+                            </select>
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['semester'].touched && reservationForm.controls['semester'].invalid">
+                                Please select a semester.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="major" class="elementor-field-label two_elementor_element form-label">Major<span
+                                    class="danger">*</span> :</label>
+                            <select id="major" class="form-control" formControlName="major">
+                                <option value="" disabled selected>Select Major</option>
+                                <option *ngFor="let major of majorList" [value]="major">{{ major }}</option>
+                                <!-- Add semester options -->
+                            </select>
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['major'].touched && reservationForm.controls['major'].invalid">
+                                Please select a major.
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="school-year"
+                                class="elementor-field-label two_elementor_element form-label">School Year<span
+                                    class="danger">*</span> :</label>
+                            <select id="school-year" class="form-control" formControlName="schoolYear">
+                                <option value="" disabled selected>Select Year</option>
+                                <option *ngFor="let year of schoolYears" [value]="year">{{ year }}</option>
+                                <!-- Add year options -->
+                            </select>
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['schoolYear'].touched && reservationForm.controls['schoolYear'].invalid">
+                                Please select a school year.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Parents Information Section -->
+            <fieldset class="reservation-fieldset mb-4">
+                <legend class="reservation-legend mt-2">
+                    <span>Parent's Information</span>
+                </legend>
+                <div class="form-container p-4">
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="parent-name"
+                                class="elementor-field-label two_elementor_element form-label">First & Last Name<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="parent-name" class="form-control" formControlName="parentName"
+                                placeholder="First & Last Name" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentName'].touched && reservationForm.controls['parentName'].invalid">
+                                Please enter parent's first and last name.
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 mb-3">
+                            <label for="parent-dob" class="elementor-field-label two_elementor_element form-label">Date
+                                of Birth<span class="danger">*</span> :</label>
+                            <!-- <div class="d-flex align-items-center mt-2 date-input-container">
+                                <input class="form-control flex-grow-1" placeholder="DD/MM/YYYY"
+                                    formControlName="parentDob" ngbDatepicker #dp1="ngbDatepicker" [autoClose]="'outside'" [displayMonths]="1"
+                                    [outsideDays]="'hidden'"
+                                    (input)="onDateInput($event,dp1)" 
+                                    (keydown.slash)="$event.preventDefault()"
+                                    (dateSelect)="onDateSelect($event)"
+                                    (click)="onInputClick($event)"
+                                    (focus)="onInputFocus($event)"
+                                    (blur)="onInputBlur($event)" 
+                                    [minDate]="{ year: 1900, month: 1, day: 1 }"
+                                    [maxDate]="{ year: 2099, month: 12, day: 31 }"
+                                    />
+                                <img class="calendar-icon ms-2" width="48" height="48"
+                                    src="https://img.icons8.com/color/48/calendar--v1.png" (click)="dp1.toggle()" alt="calendar-icon" />
+                            </div>
+                            -->
+                            <div class="date-input-container">
+                                <input type="date" id="parent-dob" class="flex-grow-1"
+                                    (keydown)="preventManualInput($event)" (click)="openDatePicker('parent-dob')"
+                                    (paste)="preventManualInput($event)" (beforeinput)="preventManualInput($event)"
+                                    formControlName="parentDob" #dateInput min="1920-01-01" max="2015-12-31" />
+                                <img width="48" height="48" src="https://img.icons8.com/color/48/calendar--v1.png"
+                                    (click)="openDatePicker('parent-dob')" alt="calendar--v1" />
+                            </div>
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentDob'].touched && reservationForm.controls['parentDob'].invalid">
+                                Please enter parent's date of birth.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="parent-address"
+                                class="elementor-field-label two_elementor_element form-label">Address<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="parent-address" class="form-control" placeholder="Address"
+                                formControlName="parentAddress" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentAddress'].touched && reservationForm.controls['parentAddress'].invalid">
+                                Please enter parent's address.
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="parent-phone"
+                                class="elementor-field-label two_elementor_element form-label">Cell Phone<span
+                                    class="danger">*</span> :</label>
+                            <input type="tel" id="parent-phone" class="form-control" formControlName="parentPhone"
+                                placeholder="Cell Phone Number" (input)="formatPhone($event,'parentPhone')" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentPhone'].touched && reservationForm.controls['parentPhone'].invalid">
+                                Please enter a valid parent's phone number.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-2 col-12 mb-3">
+                            <label for="parent-city"
+                                class="elementor-field-label two_elementor_element form-label">City<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="parent-city" class="form-control" formControlName="parentCity"
+                                placeholder="City" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentCity'].touched && reservationForm.controls['parentCity'].invalid">
+                                Please enter parent's city.
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-12 mb-3">
+                            <label for="parent-state"
+                                class="elementor-field-label two_elementor_element form-label">State<span
+                                    class="danger">*</span> :</label>
+                            <select id="state" class="form-control" formControlName="parentState">
+                                <option value="" disabled selected>Select State</option>
+                                <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+                            </select>
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentState'].touched && reservationForm.controls['parentState'].invalid">
+                                Please enter parent's state.
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-12 mb-3">
+                            <label for="parent-zipcode"
+                                class="elementor-field-label two_elementor_element form-label">Zipcode<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="parent-zipcode" class="form-control" formControlName="parentZipcode"
+                                (input)="formatZipcode($event,'parentZipcode')" placeholder="Zipcode" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentZipcode'].touched && reservationForm.controls['parentZipcode'].invalid">
+                                Please enter a valid parent's zipcode.
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-12 mb-3">
+                            <label for="parent-ssn"
+                                class="elementor-field-label two_elementor_element form-label">Social Security<span
+                                    class="danger">*</span> :</label>
+                            <input type="text" id="parent-ssn" class="form-control" formControlName="parentSsn"
+                                placeholder="Social Security Number" (input)="formatSsn($event,'parentSsn')" />
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['parentSsn'].touched && reservationForm.controls['parentSsn'].invalid">
+                                Please enter a valid parent's social security number.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Deposit Information Section -->
+            <fieldset class="reservation-fieldset mb-4">
+                <legend class="reservation-legend mt-2">
+                    <span>Deposit Information</span>
+                </legend>
+                <div class="form-container p-4">
+                    <div class="row mb-3">
+                        <div class="custom-radio-group">
+                            <label class="elementor-field-label two_elementor_element radio-label">Payment Type<span
+                                    class="danger">*</span> :</label>
+                            <div class="radio-container">
+                                <div class="custom-radio">
+                                    <input type="radio" id="check" class="radio-input" formControlName="paymentType"
+                                        value="check" />
+                                    <label for="check"
+                                        class="elementor-field-label two_elementor_element radio-text">Check</label>
+                                </div>
+                                <!-- <div class="custom-radio">
+                                    <input type="radio" id="debit" class="radio-input" formControlName="paymentType"
+                                        value="debit" />
+                                    <label for="debit"
+                                        class="elementor-field-label two_elementor_element radio-text">Debit
+                                        card</label>
+                                </div>
+                                <div class="custom-radio">
+                                    <input type="radio" id="credit" class="radio-input" formControlName="paymentType"
+                                        value="credit" />
+                                    <label for="credit"
+                                        class="elementor-field-label two_elementor_element radio-text">Credit Card (2.5%
+                                        Charge)</label>
+                                </div> -->
+                            </div>
+                            <div class="text-danger mt-1 small"
+                                *ngIf="reservationForm.controls['paymentType'].touched && reservationForm.controls['paymentType'].invalid">
+                                Please select a payment type.
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="reservationForm.controls['paymentType'].value === 'check'">
+                        <div class="row mb-3">
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="account-name"
+                                    class="elementor-field-label two_elementor_element form-label">Checking Account
+                                    Name<span class="danger">*</span> :</label>
+                                <input type="text" id="account-name" class="form-control" formControlName="accountName"
+                                    placeholder="Account Name" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['accountName'].touched && reservationForm.controls['accountName'].invalid">
+                                    Please enter the checking account name.
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="routing-number"
+                                    class="elementor-field-label two_elementor_element form-label">Routing Number (9
+                                    Numbers)<span class="danger">*</span> :</label>
+                                <input type="text" id="routing-number" class="form-control"
+                                    formControlName="routingNumber"
+                                    (input)="formatRoutingNumber($event,'routingNumber')"
+                                    placeholder="Routing Number" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['routingNumber'].touched && reservationForm.controls['routingNumber'].invalid">
+                                    Please enter a valid 9-digit routing number.
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="bank-name"
+                                    class="elementor-field-label two_elementor_element form-label">Bank Name<span
+                                        class="danger">*</span> :</label>
+                                <input type="text" id="bank-name" class="form-control" formControlName="bankName"
+                                    placeholder="Bank Name" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['bankName'].touched && reservationForm.controls['bankName'].invalid">
+                                    Please enter the bank name.
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="account-number"
+                                    class="elementor-field-label two_elementor_element form-label">Accounting Number
+                                    (8-12 Numbers)<span class="danger">*</span> :</label>
+                                <input type="text" id="account-number" class="form-control"
+                                    formControlName="accountNumber"
+                                    (input)="formatAccountNumber($event,'accountNumber')"
+                                    placeholder="Account Number" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['accountNumber'].touched && reservationForm.controls['accountNumber'].invalid">
+                                    Please enter a valid account number (8-12 digits).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        *ngIf="reservationForm.controls['paymentType'].value === 'debit' || reservationForm.controls['paymentType'].value === 'credit'">
+                        <div class="row">
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="card-name"
+                                    class="elementor-field-label two_elementor_element form-label">Name on Card<span
+                                        class="danger">*</span> :</label>
+                                <input type="text" id="card-name" class="form-control" formControlName="cardName"
+                                    placeholder="Enter the name on your card" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardName'].touched && reservationForm.controls['cardName'].invalid">
+                                    Please enter the name on your card.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="card-number"
+                                    class="elementor-field-label two_elementor_element form-label">{{reservationForm.controls['paymentType'].value=='debit'?'Debit':'Credit'}}
+                                    Card Number<span class="danger">*</span> :</label>
+                                <input type="text" id="card-number" class="form-control" formControlName="cardNumber"
+                                    placeholder="Enter your credit card number"
+                                    (input)="formatCardNumber($event,'cardNumber')" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardNumber'].touched && reservationForm.controls['cardNumber'].invalid">
+                                    Please enter a valid card number.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="billing-address"
+                                    class="elementor-field-label two_elementor_element form-label">Billing Address<span
+                                        class="danger">*</span> :</label>
+                                <input type="text" id="billing-address" class="form-control"
+                                    formControlName="cardBillingAddress" placeholder="Enter your billing address" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardBillingAddress'].touched && reservationForm.controls['cardBillingAddress'].invalid">
+                                    Please enter a valid billing address.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="expiration"
+                                    class="elementor-field-label two_elementor_element form-label">Expiration Date<span
+                                        class="danger">*</span> :</label>
+                                <input type="text" id="expiration" class="form-control"
+                                    formControlName="cardExpirationDate" placeholder="MM-YYYY"
+                                    (input)="formatExpirationDate($event,'cardExpirationDate')" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardExpirationDate'].touched && reservationForm.controls['cardExpirationDate'].invalid">
+                                    Please enter a valid expiry date.
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-12 mb-3">
+                                <label for="city"
+                                    class="elementor-field-label two_elementor_element form-label">City<span
+                                        class="danger">*</span> :</label>
+                                <input type="text" id="city" class="form-control" formControlName="cardCity"
+                                    placeholder="Enter your city" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardCity'].touched && reservationForm.controls['cardCity'].invalid">
+                                    Please enter a valid city.
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-12 mb-3">
+                                <label for="state"
+                                    class="elementor-field-label two_elementor_element form-label">State<span
+                                        class="danger">*</span> :</label>
+                                <select id="state" class="form-control" formControlName="cardState">
+                                    <option value="" disabled selected>Select State</option>
+                                    <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+                                </select>
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardState'].touched && reservationForm.controls['cardState'].invalid">
+                                    Please select a valid state.
+                                </div>
+                            </div>
+
+                            <div class="col-md-2 col-12 mb-3">
+                                <label for="zipcode"
+                                    class="elementor-field-label two_elementor_element form-label">Zipcode<span
+                                        class="danger">*</span> :</label>
+                                <input type="text" id="zipcode" class="form-control" formControlName="cardZipcode"
+                                    placeholder="Enter your zipcode" (input)="formatZipcode($event,'cardZipcode')" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardZipcode'].touched && reservationForm.controls['cardZipcode'].invalid">
+                                    Please enter a valid zipcode.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="security-code"
+                                    class="elementor-field-label two_elementor_element form-label">Security Code<span
+                                        class="danger">*</span> :</label>
+                                <input type="text" id="security-code" class="form-control"
+                                    formControlName="cardSecurityCode" placeholder="Enter your security code"
+                                    (input)="formatCardSecurityCode($event,'cardSecurityCode')" />
+                                <div class="text-danger mt-1 small"
+                                    *ngIf="reservationForm.controls['cardSecurityCode'].touched && reservationForm.controls['cardSecurityCode'].invalid">
+                                    Please enter a valid card security code.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="elementor-element elementor-element-2a217fc7" data-id="2a217fc7" data-element_type="container">
+                <div class="elementor-element elementor-element-384fc473 elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-view-default elementor-position-top elementor-mobile-position-top elementor-widget elementor-widget-icon-box"
+                    data-id="384fc473" data-element_type="widget" data-widget_type="icon-box.default">
+                    <div class="elementor-widget-container">
+                        <div class="elementor-icon-box-content checkbox-container">
+                            <input type="checkbox" name="consent-checkbox" class="custom-checkbox mt-1"  #consentCheckbox formControlName="consent">
+                            <p class="elementor-icon-box-description consent-text">
+                                I agree to receive SMS and email communications from A+ Student Suites regarding
+                                appointments,
+                                leasing updates, and other relevant services. Message and data rates may apply. Contact
+                                A+
+                                Student Suites to opt-out at any time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
+                <button type="submit" class="btn custom-button reservation-button">
+                    Submit Reservation
+                </button>
+            </div>
+        </div>
+    </div>
+
+</form>

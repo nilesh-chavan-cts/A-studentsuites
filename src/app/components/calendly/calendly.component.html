@@ -1,0 +1,31 @@
+<div #calendlyModal [ngClass]="{'show': isCalendlyOpen}" *ngIf="!isLeadIdMissing else errorTemplate">
+    <div #calendlyDiv style="height: 650px;"></div>
+</div>
+
+<ng-template #errorTemplate>
+    <p class="button-container error-message">Reservation is not created correctly.</p>
+</ng-template>
+
+
+<div class="elementor-element elementor-element-2a217fc7 container" data-id="2a217fc7" data-element_type="container">
+    <div class="elementor-element elementor-element-384fc473 elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-view-default elementor-position-top elementor-mobile-position-top elementor-widget elementor-widget-icon-box"
+        data-id="384fc473" data-element_type="widget" data-widget_type="icon-box.default">
+        <div class="elementor-widget-container">
+            <div class="elementor-icon-box-content checkbox-container">
+                <input type="checkbox" name="consent-checkbox" class="custom-checkbox mt-1"  #consentCheckbox [checked]="isChecked" (change)="toggleConsent($event)">
+                <p class="elementor-icon-box-description consent-text">
+                    I agree to receive SMS and email communications from A+ Student Suites regarding
+                    appointments,
+                    leasing updates, and other relevant services. Message and data rates may apply. Contact
+                    A+
+                    Student Suites to opt-out at any time.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="button-container">
+        <button (click)="closeCalendly()" class="close-btn">Continue</button>
+    </div>
+</div>

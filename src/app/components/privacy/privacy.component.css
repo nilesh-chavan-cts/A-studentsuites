@@ -1,0 +1,83 @@
+.prose {
+    /* Overall layout */
+    margin: 2rem auto;
+    max-width: 90ch;
+    padding: 0 1rem;
+
+    /* Typography defaults */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 
+                 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #111827;
+  }
+
+  /* Headings */
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    color: #000000;
+  }
+  .prose h1 {
+    font-size: 2.25rem;
+    margin-top: 2rem;
+  }
+  .prose h2 {
+    font-size: 1.75rem;
+  }
+  .prose h3 {
+    font-size: 1.5rem;
+  }
+  .prose h4 {
+    font-size: 1.25rem;
+  }
+
+  /* Paragraphs */
+  .prose p {
+    margin-bottom: 1em;
+  }
+
+  /* Links */
+  .prose a {
+    color: #1d4ed8; /* Tailwind-ish link color */
+    text-decoration: underline;
+  }
+
+  /* Lists */
+  .prose ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1em;
+  }
+  .prose ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 1em;
+  }
+  .prose li {
+    margin-bottom: 0.5em;
+  }
+
+  /* Blockquotes */
+  .prose blockquote {
+    border-left: 4px solid #e5e7eb;
+    padding-left: 1rem;
+    margin: 1em 0;
+    color: #374151;
+    font-style: italic;
+  }
+
+  /* Miscellaneous */
+  .prose strong {
+    font-weight: 700;
+  }
+  .prose em {
+    font-style: italic;
+  }
